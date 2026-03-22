@@ -3,18 +3,28 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
-  css: ['./app/assets/css/main.css'],
+  css: ["./app/assets/css/main.css"],
   vite: {
-    plugins: [
-      tailwindcss(),
-    ],
+    plugins: [tailwindcss()],
   },
-  nitro: {
-    storage: {
-      data: {
-        driver: 'fs',
-        base: './.data/kv'
-      }
-    }
-  }
+  $production: {
+    nitro: {
+      storage: {
+        data: {
+          driver: "netlifyBlobs",
+          name: "mybini_data",
+        },
+      },
+    },
+  },
+  $development: {
+    nitro: {
+      storage: {
+        data: {
+          driver: "fs",
+          base: "./.data/kv",
+        },
+      },
+    },
+  },
 }); // forcing reload
